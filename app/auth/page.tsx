@@ -29,7 +29,7 @@ export default function AuthPage() {
       await signin(signInForm.email, signInForm.password);
       toast.success('Signed in successfully');
     } catch (error: any) {
-toast.success('Signed in successfully');
+      toast.error(error?.message || 'Failed to sign in');
     } finally {
       setLoading(false);
     }
@@ -40,9 +40,9 @@ toast.success('Signed in successfully');
     setLoading(true);
     try {
       await signup(signUpForm.name, signUpForm.email, signUpForm.password);
-toast.success('Signed in successfully');
+      toast.success('Account created successfully');
     } catch (error: any) {
-toast.error(error.message);
+      toast.error(error?.message || 'Failed to sign up');
     } finally {
       setLoading(false);
     }
@@ -53,12 +53,15 @@ toast.error(error.message);
     setLoading(true);
     try {
       const data = await authApi.forgotPassword(forgotPasswordEmail);
-     toast.success('l');
+      if (data.error) {
+        throw new Error(data.error);
+      }
+      toast.success(data.message || 'Password reset link sent to your email');
 
       setShowForgotPassword(false);
       setForgotPasswordEmail('');
     } catch (error: any) {
-toast.error(error.message);
+      toast.error(error?.message || 'Failed to send reset link');
     } finally {
       setLoading(false);
     }

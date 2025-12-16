@@ -24,14 +24,15 @@ export async function POST(request: NextRequest) {
       );
     }
     
-    const refreshToken = generateRefreshToken(email);
-    
     const user = await User.create({
       email,
       password,
       name,
-      refreshToken,
     });
+    
+    const refreshToken = generateRefreshToken(user._id.toString());
+    user.refreshToken = refreshToken;
+    await user.save();
     
     const accessToken = generateAccessToken(user._id.toString());
     
