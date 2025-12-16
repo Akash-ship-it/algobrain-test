@@ -46,7 +46,7 @@ export default function AuthPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }; 
 
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
